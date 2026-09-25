@@ -7,7 +7,18 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { SearchBar, useScout } from "@/features/scout";
 
 export default function ScoutPage() {
-  const { result, hasSearched, error, busy, runSearch } = useScout();
+  const {
+    players,
+    interpretation,
+    total,
+    hasSearched,
+    error,
+    busy,
+    isFetchingNextPage,
+    hasNextPage,
+    fetchNextPage,
+    runSearch,
+  } = useScout();
 
   return (
     <div className="space-y-10">
@@ -34,20 +45,37 @@ export default function ScoutPage() {
 
       {busy ? (
         <AILoader label="Scouting the domestic pool" />
-      ) : result ? (
+      ) : hasSearched ? (
         <section className="space-y-4">
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-[11px] font-semibold uppercase tracking-widest text-ink-muted">Interpreted as</span>
             <span className="rounded-full border border-series bg-series/10 px-3 py-1 text-sm font-medium text-foreground">
-              {result.interpretation || "all players"}
+              {interpretation || "all players"}
             </span>
           </div>
-          {result.players.length > 0 ? (
-            <div className="grid gap-3">
-              {result.players.map((p) => (
-                <PlayerCard key={p.id} player={p} />
-              ))}
-            </div>
+          {players.length > 0 ? (
+            <>
+              <div className="grid gap-3">
+                {players.map((p) => (
+                  <PlayerCard key={p.id} player={p} />
+                ))}
+              </div>
+              {hasNextPage && (
+                <div className="flex flex-col items-center gap-2 pt-2">
+                  <button
+                    type="button"
+                    onClick={() => fetchNextPage()}
+                    disabled={isFetchingNextPage}
+                    className="rounded-2xl border border-hairline bg-surface-raised px-6 py-3 font-display text-sm font-semibold uppercase tracking-wide text-foreground shadow-(--shadow-1) transition-transform hover:-translate-y-0.5 disabled:opacity-50"
+                  >
+                    {isFetchingNextPage ? "Loading…" : "Load more"}
+                  </button>
+                  <span className="text-[11px] text-ink-muted">
+                    Showing {players.length} of {total}
+                  </span>
+                </div>
+              )}
+            </>
           ) : (
             <p className="py-8 text-center text-ink-secondary">
               No players matched that search. Try describing a role, skill, or budget.
@@ -55,13 +83,11 @@ export default function ScoutPage() {
           )}
         </section>
       ) : (
-        !hasSearched && (
-          <section className="space-y-3 py-8 text-center">
-            <SectionHeading sub="e.g. “a bowler at below ₹50 lakh” or “aggressive top-order batter”.">
-              Search to discover players
-            </SectionHeading>
-          </section>
-        )
+        <section className="space-y-3 py-8 text-center">
+          <SectionHeading sub="e.g. “a bowler at below ₹50 lakh” or “aggressive top-order batter”.">
+            Search to discover players
+          </SectionHeading>
+        </section>
       )}
     </div>
   );

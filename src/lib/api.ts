@@ -51,9 +51,15 @@ async function request<T>(path: string): Promise<T> {
   return body.data;
 }
 
-/** GET /players/search?query= — natural-language player search (Discover page). */
-export function searchPlayers(query: string): Promise<PlayerSearchResult> {
-  return request<PlayerSearchResult>(`/players/search?query=${encodeURIComponent(query)}`);
+/** GET /players/search?query=&page=&limit= — paginated NL player search (Discover page). */
+export function searchPlayers(
+  query: string,
+  page = 1,
+  limit = 20,
+): Promise<PlayerSearchResult> {
+  return request<PlayerSearchResult>(
+    `/players/search?query=${encodeURIComponent(query)}&page=${page}&limit=${limit}`,
+  );
 }
 
 /** GET /players/{id} — the scouting profile header card. */

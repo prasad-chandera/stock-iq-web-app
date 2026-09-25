@@ -34,14 +34,14 @@ export function SearchBar({ onSearch, busy }: SearchBarProps) {
             value={text}
             onChange={(e) => setText(e.target.value)}
             placeholder='Try "a bowler at below ₹50 lakh"…'
-            className="w-full rounded-2xl border border-hairline bg-surface-raised py-4 pl-11 pr-4 text-foreground shadow-[var(--shadow-1)] transition-shadow placeholder:text-ink-muted focus:outline-none focus:[box-shadow:var(--glow-brand)]"
+            className="w-full rounded-2xl border border-hairline bg-surface-raised py-4 pl-11 pr-4 text-foreground shadow-(--shadow-1) transition-shadow placeholder:text-ink-muted focus:outline-none focus:[box-shadow:var(--glow-brand)]"
             aria-label="Player search"
           />
         </div>
         <button
           type="submit"
           disabled={busy}
-          className="rounded-2xl px-7 py-4 font-display text-lg font-semibold uppercase tracking-wide text-on-primary shadow-[var(--shadow-1)] transition-transform hover:-translate-y-0.5 disabled:opacity-50"
+          className="rounded-2xl px-7 py-4 font-display text-lg font-semibold uppercase tracking-wide text-on-primary shadow-(--shadow-1) transition-transform hover:-translate-y-0.5 disabled:opacity-50"
           style={{ background: "var(--grad-brand)" }}
         >
           {busy ? "Scouting…" : "Scout"}
